@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Download, Smartphone, WifiOff } from "lucide-react";
 import { useOnlineStatus, usePWAInstall } from "../hooks/usePWAInstall";
 

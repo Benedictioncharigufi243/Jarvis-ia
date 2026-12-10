@@ -1,6 +1,21 @@
 const configuredUrl = (import.meta.env.VITE_API_URL || "").trim();
 const isLocalhostUrl = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/i.test(configuredUrl);
-const API_URL = configuredUrl && !isLocalhostUrl ? configuredUrl.replace(/\/+$/, "") : "/api";
+function resolveApiBase(raw) {
+  if (!raw || isLocalhostUrl) return "/api";
+  const cleaned = raw.replace(/\/+$/, "");
+  if (/^https?:\/\//i.test(cleaned)) {
+    try {
+      const parsed = new URL(cleaned);
+      if (!parsed.pathname || parsed.pathname === "/") {
+        return `${cleaned}/api`;
+      }
+    } catch {
+      return "/api";
+    }
+  }
+  return cleaned;
+}
+const API_URL = resolveApiBase(configuredUrl);
 
 export async function sendMessage({
   message,

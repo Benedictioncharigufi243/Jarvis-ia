@@ -10,7 +10,7 @@ import JSZip from "jszip";
 import mammoth from "mammoth";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const API_PREFIX = process.env.API_PREFIX || "/api";
 const APP_NAME = process.env.APP_NAME || "JARVIS";
 
@@ -415,8 +415,9 @@ async function startServer() {
   if (corsOrigins.length > 0) {
     app.use((req, res, next) => {
       const origin = req.headers.origin;
-      if (origin && corsOrigins.includes(origin)) {
-        res.setHeader("Access-Control-Allow-Origin", origin);
+      const allowAll = corsOrigins.includes("*");
+      if (origin && (allowAll || corsOrigins.includes(origin))) {
+        res.setHeader("Access-Control-Allow-Origin", allowAll ? "*" : origin);
         res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
         res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
       }

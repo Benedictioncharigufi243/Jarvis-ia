@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, Sparkles, Trash2 } from "lucide-react";
 
 const MEMORY_SUGGESTIONS = [
