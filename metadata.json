@@ -1,0 +1,8 @@
+{
+  "name": "JARVIS",
+  "description": "Assistant personnel intelligent JARVIS avec routage adaptatif de modèles Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
