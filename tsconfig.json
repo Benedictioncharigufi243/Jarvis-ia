@@ -13,8 +13,8 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "types": ["node"]
+    "types": ["node", "vite/client", "vite-plugin-pwa/client"]
   },
-  "include": ["server.ts", "vite.config.ts", "frontend/src/**/*"],
+  "include": ["server.ts", "vite.config.ts", "types/**/*", "frontend/src/**/*"],
   "exclude": ["node_modules", "dist"]
 }
