@@ -43,7 +43,9 @@ service cloud.firestore {
         && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
         && (!('memoryNote' in data) || (data.memoryNote is string && data.memoryNote.size() <= 2000))
         && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
+        && data.createdAt <= request.time
+        && data.updatedAt is timestamp
+        && data.updatedAt <= request.time;
     }
 
     function isValidConversation(data, userId) {
@@ -61,7 +63,9 @@ service cloud.firestore {
         && data.messageCount >= 0
         && data.messageCount <= 10000
         && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
+        && data.createdAt <= request.time
+        && data.updatedAt is timestamp
+        && data.updatedAt <= request.time;
     }
 
     function isValidChatMessage(data, userId, conversationId) {
@@ -81,7 +85,8 @@ service cloud.firestore {
         && data.content.size() <= 32000
         && (!('mode' in data) || (data.mode is string && data.mode in ['fast', 'advanced']))
         && (!('modelUsed' in data) || (data.modelUsed is string && data.modelUsed.size() >= 1 && data.modelUsed.size() <= 100))
-        && data.createdAt is timestamp;
+        && data.createdAt is timestamp
+        && data.createdAt <= request.time;
     }
 
     match /users/{userId} {
@@ -90,9 +95,7 @@ service cloud.firestore {
       allow create: if isValidId(userId)
         && isOwner(userId)
         && isEmailVerified()
-        && isValidUserProfile(incoming(), userId)
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && isValidUserProfile(incoming(), userId);
       allow update: if isValidId(userId)
         && isOwner(userId)
         && isEmailVerified()
@@ -102,8 +105,7 @@ service cloud.firestore {
           incoming().diff(existing()).affectedKeys().hasOnly(['memoryNote', 'updatedAt'])
         )
         && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time;
+        && incoming().createdAt == existing().createdAt;
       allow delete: if false;
 
       match /conversations/{conversationId} {
@@ -114,15 +116,12 @@ service cloud.firestore {
           && existing().ownerId == request.auth.uid;
         allow list: if isValidId(userId)
           && isOwner(userId)
-          && isEmailVerified()
-          && existing().ownerId == request.auth.uid;
+          && isEmailVerified();
         allow create: if isValidId(userId)
           && isValidId(conversationId)
           && isOwner(userId)
           && isEmailVerified()
           && isValidConversation(incoming(), userId)
-          && incoming().createdAt == request.time
-          && incoming().updatedAt == request.time
           && existsAfter(/databases/$(database)/documents/users/$(userId));
         allow update: if isValidId(userId)
           && isValidId(conversationId)
@@ -136,7 +135,6 @@ service cloud.firestore {
           )
           && incoming().ownerId == existing().ownerId
           && incoming().createdAt == existing().createdAt
-          && incoming().updatedAt == request.time
           && existsAfter(/databases/$(database)/documents/users/$(userId));
         allow delete: if isValidId(userId)
           && isValidId(conversationId)
@@ -154,15 +152,13 @@ service cloud.firestore {
           allow list: if isValidId(userId)
             && isValidId(conversationId)
             && isOwner(userId)
-            && isEmailVerified()
-            && existing().ownerId == request.auth.uid;
+            && isEmailVerified();
           allow create: if isValidId(userId)
             && isValidId(conversationId)
             && isValidId(messageId)
             && isOwner(userId)
             && isEmailVerified()
             && isValidChatMessage(incoming(), userId, conversationId)
-            && incoming().createdAt == request.time
             && existsAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId));
           allow update: if false;
           allow delete: if isValidId(userId)
