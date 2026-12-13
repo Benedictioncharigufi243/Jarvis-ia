@@ -1,0 +1,19 @@
+workflows:
+  android-debug-apk:
+    name: JARVIS Android APK (Debug)
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      java: 21
+    scripts:
+      - name: Restore debug keystore
+        script: |
+          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+      - name: Make gradlew executable
+        script: chmod +x gradlew
+      - name: Build Debug APK
+        script: ./gradlew :app:assembleDebug
+    artifacts:
+      - app/build/outputs/apk/**/*.apk
