@@ -9,7 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aistudio.jarvis.kqmztx"
+        applicationId = "com.benedictioncharigufi.jarvisia"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
