@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:662399529666:android:bf61aebf89513c045cc15b",
         "android_client_info": {
-          "package_name": "com.aistudio.jarvis.kqmztx"
+          "package_name": "com.benedictioncharigufi.jarvisia"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "662399529666-j0a4p0osllje76oc6rvomvei1mo3qqj0.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aistudio.jarvis.kqmztx",
+            "package_name": "com.benedictioncharigufi.jarvisis",
             "certificate_hash": "65e9bb90b91533aea1d835f868d2773210713a79"
           }
         },
@@ -25,7 +25,7 @@
           "client_id": "662399529666-m4q37auc8ljo1m4vp4cbbg93bgaoh9u9.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aistudio.jarvis.kqmztx",
+            "package_name": "com.benedictioncharigufi.jarvisia",
             "certificate_hash": "1b8b025d2f7569803aa276e69ab5868217c4fca3"
           }
         },
